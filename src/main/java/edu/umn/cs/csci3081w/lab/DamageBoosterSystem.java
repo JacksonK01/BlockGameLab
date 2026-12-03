@@ -8,6 +8,7 @@ import edu.umn.cs.csci3081w.lab.api.decorator.ItemDecorator;
 import edu.umn.cs.csci3081w.game.pattern.observer.interfaces.EntitySubject;
 import edu.umn.cs.csci3081w.lab.api.observer.Subject;
 import edu.umn.cs.csci3081w.game.util.Vector2D;
+import edu.umn.cs.csci3081w.lab.solution.DamageBoosterDecorator;
 
 import java.awt.*;
 import java.util.Random;
@@ -54,6 +55,7 @@ public class DamageBoosterSystem {
 
         ItemEntity item = itemHolder.dropHeldItem();
         // TODO Task 3. What do we add here?
+        itemHolder.placeItemInHand(new DamageBoosterDecorator(hand));
 
         world.getEntityManager().despawnEntity(item);
         world.getEntityManager().despawnEntity(damageBooster);
