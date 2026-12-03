@@ -15,11 +15,8 @@ public class UIManager implements Renderable {
     private int currentWave;
     private int boostCollected;
 
-    // TODO for Task 4, delete this attribute
-    private final DamageBoosterSystem damageBoosterSystem;
-
     // TODO for Task 4, change constructor parameters
-    public UIManager(World world, Subject<Integer> waveSubject, DamageBoosterSystem damageBoosterSystem) {
+    public UIManager(World world, Subject<Integer> waveSubject, Subject<Integer> boostCollectedSubject) {
         this.world = world;
         this.currentWave = 0;
         this.boostCollected = 0;
@@ -28,14 +25,15 @@ public class UIManager implements Renderable {
             currentWave = wave;
         });
 
-        this.damageBoosterSystem = damageBoosterSystem;
+        boostCollectedSubject.attach((amountCollected) -> {
+            this.boostCollected = amountCollected;
+        });
     }
 
     @Override
     public void render(Graphics2D g2) {
         // TODO look at this polling. Do you think UIManager and DamageBoosterSystem should interact like this? Should they know about each other?
         // TODO for task 4, remove this line
-        boostCollected = damageBoosterSystem.getAmountOfBoostersCollected();
 
         g2.setColor(Color.WHITE);
         Font font = new Font("Dialog", Font.PLAIN, FONT_SIZE);
