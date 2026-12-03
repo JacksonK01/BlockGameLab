@@ -12,6 +12,7 @@ import edu.umn.cs.csci3081w.lab.api.factory.EntityFactory;
 import edu.umn.cs.csci3081w.game.pattern.factory.item.BasicItemFactory;
 import edu.umn.cs.csci3081w.game.pattern.factory.item.ItemFactory;
 import edu.umn.cs.csci3081w.game.util.Vector2D;
+import edu.umn.cs.csci3081w.lab.solution.BasicEntityFactory;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -28,7 +29,7 @@ public class EntityManager implements Spawner, Renderable {
     public EntityManager(World world) {
         this.entities = new ArrayList<>();
         this.livingEntities = new ArrayList<>();
-        this.entityFactory = new RandomEntityFactory();
+        this.entityFactory = new BasicEntityFactory();
         this.itemFactory = new BasicItemFactory();
         this.world = world;
     }
