@@ -39,7 +39,7 @@ public class World implements Tickable, Renderable, Spawner {
         this.waveCoordinator = new WaveCoordinator(this);
         this.damageBoosterSystem = new DamageBoosterSystem(this, waveCoordinator.getStartOfWaveSubject(), collisionEngine.getCollisionSubject());
         // TODO Task 4, change constructor of UIManager here
-        this.uiManager = new UIManager(this, waveCoordinator.getStartOfWaveSubject(), damageBoosterSystem);
+        this.uiManager = new UIManager(this, waveCoordinator.getStartOfWaveSubject(), damageBoosterSystem.getSubject());
         this.entityManager = new EntityManager(this);
     }
 

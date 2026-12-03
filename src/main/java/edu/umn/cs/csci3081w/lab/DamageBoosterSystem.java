@@ -8,6 +8,7 @@ import edu.umn.cs.csci3081w.lab.api.decorator.ItemDecorator;
 import edu.umn.cs.csci3081w.game.pattern.observer.interfaces.EntitySubject;
 import edu.umn.cs.csci3081w.lab.api.observer.Subject;
 import edu.umn.cs.csci3081w.game.util.Vector2D;
+import edu.umn.cs.csci3081w.lab.solution.DamageBoosterCollectedSubject;
 import edu.umn.cs.csci3081w.lab.solution.DamageBoosterDecorator;
 
 import java.awt.*;
@@ -20,6 +21,8 @@ public class DamageBoosterSystem {
     private int amountOfBoostersCollected;
     private final World world;
 
+    private final DamageBoosterCollectedSubject subject;
+
     public DamageBoosterSystem(World world, Subject<Integer> waveSubject, EntitySubject collisionSubject) {
         hasCollectedBooster = true;
         amountOfBoostersCollected = 0;
@@ -28,6 +31,8 @@ public class DamageBoosterSystem {
         waveSubject.attach(this::onWaveStart);
         collisionSubject.attach(LivingEntity.class, DamageBoosterEntity.class, this::onEntityCollideBooster);
         collisionSubject.attach(PlayerEntity.class, ZombieEntity.class, this::onPlayerCollideZombie);
+
+        subject = new DamageBoosterCollectedSubject();
     }
 
     private void onWaveStart(Integer wave) {
@@ -63,6 +68,8 @@ public class DamageBoosterSystem {
         hasCollectedBooster = true;
 
         // TODO Task 4. What do we add here?
+        subject.setState(amountOfBoostersCollected);
+        subject.notifyObservers();
     }
 
     private void onPlayerCollideZombie(PlayerEntity player, ZombieEntity zombie) {
@@ -82,10 +89,12 @@ public class DamageBoosterSystem {
             amountOfBoostersCollected--;
 
             // TODO Task 4. What do we add here?
+            subject.setState(amountOfBoostersCollected);
+            subject.notifyObservers();
         }
     }
 
-    public int getAmountOfBoostersCollected() {
-        return amountOfBoostersCollected;
+    public Subject<Integer> getSubject() {
+        return this.subject;
     }
 }
